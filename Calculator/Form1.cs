@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using System.Windows.Forms;
 
 namespace Calculator
@@ -19,10 +20,9 @@ namespace Calculator
             txtDisplay.Text = "0";
         }
 
-        // Тоон товчлуурууд
         private void Number_Click(object sender, EventArgs e)
         {
-            Button btn = (Button)sender;
+            if (sender is not Button btn) return;
 
             if (newNumber || txtDisplay.Text == "0")
             {
@@ -35,21 +35,22 @@ namespace Calculator
             }
         }
 
-        // Үйлдлийн товчлуурууд
         private void Operator_Click(object sender, EventArgs e)
         {
-            if (!double.TryParse(txtDisplay.Text, out firstNumber))
+            if (sender is not Button btn) return;
+
+            if (!double.TryParse(txtDisplay.Text, NumberStyles.Any, CultureInfo.CurrentCulture, out firstNumber))
                 return;
 
-            Button btn = (Button)sender;
             operation = btn.Text;
             newNumber = true;
         }
 
-        // Тэнцүү
         private void Equal_Click(object sender, EventArgs e)
         {
-            if (!double.TryParse(txtDisplay.Text, out double secondNumber))
+            if (string.IsNullOrEmpty(operation)) return;
+
+            if (!double.TryParse(txtDisplay.Text, NumberStyles.Any, CultureInfo.CurrentCulture, out double secondNumber))
                 return;
 
             double result = 0;
@@ -65,16 +66,17 @@ namespace Calculator
                     break;
 
                 case "*":
+                case "×":
                     result = firstNumber * secondNumber;
                     break;
 
                 case "/":
+                case "÷":
                     if (secondNumber == 0)
                     {
-                        MessageBox.Show("0-д хувааж болохгүй!");
+                        MessageBox.Show("0-д хувааж болохгүй!", "Анхааруулга", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         return;
                     }
-
                     result = firstNumber / secondNumber;
                     break;
 
@@ -82,7 +84,7 @@ namespace Calculator
                     return;
             }
 
-            txtDisplay.Text = result.ToString();
+            txtDisplay.Text = result.ToString(CultureInfo.CurrentCulture);
             newNumber = true;
             operation = "";
         }
@@ -94,98 +96,26 @@ namespace Calculator
             operation = "";
             newNumber = true;
         }
-        private void btn3_Click(object sender, EventArgs e)
-        {
-            Number_Click(sender, e);
-        }
 
-        private void btn9_Click(object sender, EventArgs e)
-        {
-            Number_Click(sender, e);
+        private void btn0_Click(object sender, EventArgs e) => Number_Click(sender, e);
+        private void btn1_Click(object sender, EventArgs e) => Number_Click(sender, e);
+        private void btn2_Click(object sender, EventArgs e) => Number_Click(sender, e);
+        private void btn3_Click(object sender, EventArgs e) => Number_Click(sender, e);
+        private void btn4_Click(object sender, EventArgs e) => Number_Click(sender, e);
+        private void btn5_Click(object sender, EventArgs e) => Number_Click(sender, e);
+        private void btn5_Click_1(object sender, EventArgs e) => Number_Click(sender, e);
+        private void btn6_Click(object sender, EventArgs e) => Number_Click(sender, e);
+        private void btn6_Click_1(object sender, EventArgs e) => Number_Click(sender, e);
+        private void btn7_Click(object sender, EventArgs e) => Number_Click(sender, e);
+        private void btn8_Click(object sender, EventArgs e) => Number_Click(sender, e);
+        private void btn9_Click(object sender, EventArgs e) => Number_Click(sender, e);
 
-        }
+        private void btnPlus_Click(object sender, EventArgs e) => Operator_Click(sender, e);
+        private void btnMinus_Click(object sender, EventArgs e) => Operator_Click(sender, e);
+        private void btnMultiply_Click(object sender, EventArgs e) => Operator_Click(sender, e);
+        private void btnDivide_Click(object sender, EventArgs e) => Operator_Click(sender, e);
 
-        private void btn7_Click(object sender, EventArgs e)
-        {
-            Number_Click(sender, e);
-        }
-
-        private void btn2_Click(object sender, EventArgs e)
-        {
-            Number_Click(sender, e);
-        }
-        private void btn4_Click(object sender, EventArgs e)
-        {
-            Number_Click(sender, e);
-        }
-        private void btn5_Click(object sender, EventArgs e)
-        {
-            Number_Click(sender, e);
-        }
-
-        private void btn6_Click_1(object sender, EventArgs e)
-        {
-            Number_Click(sender, e);
-        }
-
-        private void btn5_Click_1(object sender, EventArgs e)
-        {
-
-            Number_Click(sender, e);
-        }
-
-        private void btn8_Click(object sender, EventArgs e)
-        {
-
-            Number_Click(sender, e);
-        }
-
-        private void btn1_Click(object sender, EventArgs e)
-        {
-
-            Number_Click(sender, e);
-        }
-
-        private void btnClear_Click(object sender, EventArgs e)
-        {
-
-            Clear_Click(sender, e);
-        }
-
-        private void btn0_Click(object sender, EventArgs e)
-        {
-
-            Number_Click(sender, e);
-        }
-
-        private void btnEqual_Click(object sender, EventArgs e)
-        {
-
-            Equal_Click(sender, e);
-        }
-
-        private void btnPlus_Click(object sender, EventArgs e)
-        {
-
-            Operator_Click(sender, e);
-        }
-
-        private void btnMinus_Click(object sender, EventArgs e)
-        {
-
-            Operator_Click(sender, e);
-        }
-
-        private void btnMultiply_Click(object sender, EventArgs e)
-        {
-
-            Operator_Click(sender, e);
-        }
-
-        private void btnDivide_Click(object sender, EventArgs e)
-        {
-
-            Operator_Click(sender, e);
-        }
+        private void btnEqual_Click(object sender, EventArgs e) => Equal_Click(sender, e);
+        private void btnClear_Click(object sender, EventArgs e) => Clear_Click(sender, e);
     }
 }
